@@ -1,0 +1,148 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(RespiraBemApp());
+
+class RespiraBemApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'RespiraBem',
+      theme: ThemeData(
+        scaffoldBackgroundColor: Colors.grey[200], // fundo cinza claro
+        primarySwatch: Colors.teal,
+        textTheme: ThemeData.light().textTheme.apply(
+          bodyColor: Colors.black,
+          displayColor: Colors.black,
+        ),
+      ),
+      home: TelaPerfilPaciente(),
+    );
+  }
+}
+
+class TelaPerfilPaciente extends StatelessWidget {
+  final String nome = 'João da Silva';
+  final String email = 'joao.silva@email.com';
+  final String telefone = '(11) 99999-9999';
+  final String cpf = '123.456.789-00';
+  final int idade = 58;
+  final String genero = 'Masculino';
+  final String fotoUrl = 'https://via.placeholder.com/150';
+
+  final String historicoMedico = 'Asma, rinite alérgica';
+  final String medicamentos = 'Aerolin, Loratadina';
+  final String alergias = 'Poeira, pólen';
+  final String pressao = '120/80 mmHg';
+  final String frequenciaCardiaca = '72 bpm';
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Perfil do Paciente'),
+        centerTitle: true,
+        backgroundColor: Colors.blue,
+      ),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CircleAvatar(
+                radius: 50,
+                backgroundImage: NetworkImage(fotoUrl),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                nome,
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 20),
+
+              // Seção: Informações Pessoais
+              _secao('Informações Pessoais', [
+                _infoTile(Icons.badge, 'CPF', cpf),
+                _infoTile(Icons.phone, 'Telefone', telefone),
+                _infoTile(Icons.email, 'Email', email),
+                _infoTile(Icons.cake, 'Idade', '$idade anos'),
+                _infoTile(Icons.wc, 'Gênero', genero),
+              ]),
+
+              // Seção: Dados de Saúde
+              _secao('Dados de Saúde', [
+                _infoTile(Icons.local_hospital, 'Histórico Médico', historicoMedico),
+                _infoTile(Icons.medication, 'Medicamentos', medicamentos),
+                _infoTile(Icons.warning, 'Alergias', alergias),
+                _infoTile(Icons.monitor_heart, 'Pressão Arterial', pressao),
+                _infoTile(Icons.favorite, 'Frequência Cardíaca', frequenciaCardiaca),
+              ]),
+
+              // Seção: Configurações
+              _secao('Configurações', [
+                _infoTile(Icons.settings, 'Preferências do App', 'Notificações, idioma, aparência'),
+              ]),
+
+              // Botão de sair
+              const SizedBox(height: 10),
+              ElevatedButton.icon(
+                icon: Icon(Icons.logout),
+                label: Text('Sair'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.redAccent,
+                  foregroundColor: Colors.white,
+                  padding: EdgeInsets.symmetric(vertical: 14, horizontal: 24),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                ),
+                onPressed: () {
+                  showDialog(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: Text('Sair'),
+                      content: Text('Tem certeza que deseja sair?'),
+                      actions: [
+                        TextButton(onPressed: () => Navigator.pop(context), child: Text('Cancelar')),
+                        TextButton(onPressed: () => Navigator.pop(context), child: Text('Sair')),
+                      ],
+                    ),
+                  );
+                },
+              ),
+              const SizedBox(height: 30),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _secao(String titulo, List<Widget> children) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 20),
+        Text(
+          titulo,
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 8),0
+        
+        ...children,
+      ],
+    );
+  }
+
+  Widget _infoTile(IconData icon, String titulo, String subtitulo) {
+    return Card(
+      color: Colors.white, // fundo branco
+      margin: const EdgeInsets.symmetric(vertical: 6),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      elevation: 2,
+      child: ListTile(
+        leading: Icon(icon, color: Colors.blueAccent),
+        title: Text(titulo, style: TextStyle(fontWeight: FontWeight.bold)),
+        subtitle: Text(subtitulo),
+      ),
+    );
+  }
+}
